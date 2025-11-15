@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy 19th Birthday — Combined View</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Poppins', Arial, sans-serif; background:linear-gradient(135deg,#ffd6ec,#ffadd6,#ff9fce); min-height:100vh; color:#3b0b2e; -webkit-font-smoothing:antialiased; overflow:auto; padding:24px;}
+  .page{max-width:920px; margin:0 auto; position:relative;}
+  .container{position:relative; z-index:5; display:flex; flex-direction:column; align-items:center; gap:18px;}
+  .slides{position:relative; width:100%; min-height:420px; display:flex; gap:12px; align-items:center; justify-content:center;}
+  .slide{width:100%; display:none; flex-direction:column; align-items:center; text-align:center; padding:8px;}
+  .slide.active{display:flex;}
+  iframe{width:100%; height:600px; border:0; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.12);}
+  .controls{display:flex; gap:10px; align-items:center; margin-top:12px; justify-content:center; z-index:25;}
+  .btn{padding:10px 16px; border-radius:999px; border:none; cursor:pointer; font-weight:600; background:#ff66b2; color:white; box-shadow:0 6px 14px rgba(0,0,0,.12);}
+  .btn.secondary{background:#fff; color:#ff1493; border:2px solid rgba(255,20,147,.12);}
+  .nav-dots{display:flex; gap:8px; justify-content:center; margin-top:8px}
+  .dot{width:10px; height:10px; border-radius:50%; background:rgba(0,0,0,.12); cursor:pointer}
+  .dot.active{background:#ff4d94}
+  @media (max-width:800px){ iframe{height:420px} }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="container">
+    <h1 style="color:#ff0f78; text-align:center; margin-bottom:6px;">Combined Presentation — Original + New</h1>
+
+    <div class="slides" id="slides">
+      <div class="slide" id="slide-1">
+        <div style="width:100%; max-width:920px;">
+          <iframe src="original.html" title="Original page"></iframe>
+        </div>
+        <p style="margin-top:12px;">This is the original page embedded. If something looks off, open <code>original.html</code> directly.</p>
+      </div>
+
+      <div class="slide" id="slide-2">
+        <div style="width:100%; max-width:780px; background:#fff; padding:20px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,.12);">
+          <h2 style="color:#ff0f78; text-align:center;">happy 19th birthday, my love! 🎉💗</h2>
+          <div style="text-align:center; font-size:1.4rem; margin:8px 0;">💖🎀✨💝</div>
+          <div style="display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap;">
+            <img src="IMG-20241107-WA0018.jpg" style="width:260px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,.12);">
+            <div style="max-width:380px; text-align:left;">
+              <p style="background:#fff0fa; padding:12px; border-left:6px solid #ff6eb4; border-radius:8px;">From the very first photo, you stole my breath away — your smile, your eyes, the little things that made me fall. Every moment since has been a chapter I want to read forever. ♥️</p>
+              <p style="margin-top:10px;">May God (Allah) bless you with health, joy, and peace. May your heart always find hope and your path be filled with love.</p>
+            </div>
+          </div>
+          <p style="text-align:center; margin-top:12px;"><em>Open the envelope from the original page to play music & see more animations.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-dots" id="navDots">
+      <div class="dot" data-index="0"></div>
+      <div class="dot" data-index="1"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn secondary" id="prevBtn">Prev</button>
+      <button class="btn" id="nextBtn">Next</button>
+    </div>
+
+  </div>
+</div>
+
+<audio id="bdayAudio" preload="auto" src="happy_bday_instrumental.mp3"></audio>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const dots = Array.from(document.querySelectorAll('.dot'));
+let current = 0;
+function show(i){
+  if(i<0) i = slides.length-1;
+  if(i>=slides.length) i = 0;
+  slides.forEach((s,idx)=> s.classList.toggle('active', idx===i));
+  dots.forEach((d,idx)=> d.classList.toggle('active', idx===i));
+  current = i;
+}
+show(0);
+dots.forEach((d,idx)=> d.addEventListener('click', ()=> show(idx)));
+document.getElementById('prevBtn').addEventListener('click', ()=> show(current-1));
+document.getElementById('nextBtn').addEventListener('click', ()=> show(current+1));
+// relay message from iframe
+window.addEventListener('message', (ev)=> {
+  if(ev.data === 'openEnvelope'){ 
+    const audio = document.getElementById('bdayAudio');
+    if(audio) audio.play().catch(()=>{});
+  }
+}, false);
+</script>
+</body>
+</html>
